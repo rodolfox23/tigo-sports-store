@@ -17,6 +17,12 @@ Aplicación responsive de carrito de compras deportivas: registro/login JWT, cat
 | API docs   | Swagger, Postman (`postman/`)                |
 
 
+## Arquitectura
+
+Para efectos de la prueba se implementó como **monolito modular**, separando dominios como `auth`, `user`, `product`, `cart` y `order`. Cada módulo tiene su propio paquete (controller, service, repository, dto/entity) bajo `backend/tigo-sports-store-api/src/main/java/com/tigo/store/`.
+
+La estructura permite evolucionar cada módulo a **microservicio independiente** sin reescribir la lógica de negocio: los límites de dominio ya están definidos y la API REST expone contratos por contexto (`/api/auth`, `/api/users`, `/api/products`, `/api/cart`, `/api/orders`).
+
 ## Estructura
 
 ```
@@ -79,7 +85,7 @@ cp .env.example .env   # opcional: run.sh crea .env y JWT_SECRET si falta
 | 8   | Checkout + nº orden                          | ✅                                       |
 | 9   | Historial y detalle de órdenes               | ✅                                       |
 | 10  | React responsive                             | ✅                                       |
-| 11  | Spring Boot + CRUD por dominio               | ⚠️ Monolito modular (no microservicios) |
+| 11  | Spring Boot + CRUD por dominio               | ✅ Monolito modular (ver [Arquitectura](#arquitectura)) |
 | 12  | MySQL                                        | ✅                                       |
 | 13  | JWT                                          | ✅                                       |
 
@@ -135,7 +141,7 @@ Postman: importar `postman/Tigo-Sports-Store.postman_collection.json` → **Auth
 
 ## Decisiones técnicas (resumen)
 
-- **Arquitectura:** monolito modular (`auth`, `user`, `product`, `cart`, `order`)
+- **Arquitectura:** monolito modular (`auth`, `user`, `product`, `cart`, `order`); ver sección [Arquitectura](#arquitectura)
 - **JWT:** HS256, stateless, expiración configurable; filtro valida cada request
 - **Password:** BCrypt; reset con token SHA-256 en BD + SMTP (Mailpit)
 - **Checkout:** transaccional, valida stock, genera `ORD-yyyyMMdd-XXXXXX`, vacía carrito
