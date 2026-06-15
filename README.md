@@ -3,7 +3,7 @@
 Aplicación responsive de carrito de compras deportivas: registro/login JWT, catálogo, carrito, checkout y órdenes.
 
 **Rama de entrega:** `APP-Rodolfo`  
-**GitLab:** `<URL_PUBLICA_GITLAB>`
+**GitHub:** [https://github.com/rodolfox23/tigo-sports-store](https://github.com/rodolfox23/tigo-sports-store) (rama `APP-Rodolfo`)
 
 ## Stack
 
