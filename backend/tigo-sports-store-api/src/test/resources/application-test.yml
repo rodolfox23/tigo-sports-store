@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  mail:
+    host: localhost
+    port: 1025
+
+jwt:
+  secret: VFRJd29TcG9ydHNTdG9yZVNlY3JldEtleUZvckpXVEF1dGhvcml6YXRpb24xMjM0NTY3ODkw
+  expiration: 3600000
+
+app:
+  frontend-origin: http://localhost:5173
+  mail:
+    from: noreply@test.local
