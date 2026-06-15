@@ -85,7 +85,7 @@ cp .env.example .env   # opcional: run.sh crea .env y JWT_SECRET si falta
 | 8   | Checkout + nº orden                          | ✅                                       |
 | 9   | Historial y detalle de órdenes               | ✅                                       |
 | 10  | React responsive                             | ✅                                       |
-| 11  | Spring Boot + CRUD por dominio               | ✅ Monolito modular (ver [Arquitectura](#arquitectura)) |
+| 11  | Spring Boot + CRUD por dominio               | ✅ Monolito modular: dominios `auth`, `user`, `product`, `cart`, `order` (ver sección **Arquitectura** arriba) |
 | 12  | MySQL                                        | ✅                                       |
 | 13  | JWT                                          | ✅                                       |
 
@@ -141,7 +141,7 @@ Postman: importar `postman/Tigo-Sports-Store.postman_collection.json` → **Auth
 
 ## Decisiones técnicas (resumen)
 
-- **Arquitectura:** monolito modular (`auth`, `user`, `product`, `cart`, `order`); ver sección [Arquitectura](#arquitectura)
+- **Arquitectura:** monolito modular (`auth`, `user`, `product`, `cart`, `order`) — detalle en la sección **Arquitectura** (inicio del README)
 - **JWT:** HS256, stateless, expiración configurable; filtro valida cada request
 - **Password:** BCrypt; reset con token SHA-256 en BD + SMTP (Mailpit)
 - **Checkout:** transaccional, valida stock, genera `ORD-yyyyMMdd-XXXXXX`, vacía carrito
